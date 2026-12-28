@@ -1,44 +1,47 @@
 # JIS-Deskflow
 
-正式配布版 **1.27.8**。Deskflow 1.27.0を基にしたJISキーボード・クリップボード共有の派生版です。改変・保守: Junichi Ogura。
+Windows正式配布版 **1.27.11**。Linuxの既存配布版は **1.27.8** です。Deskflow 1.27.0を基にしたJISキーボード・クリップボード共有の派生版です。改変・保守: Junichi Ogura。
 
-**[Windows版](https://github.com/jogu6/deskflow-jis-updates/releases/latest/download/JIS-Deskflow-Windows-x64-Setup.exe) ／ [Linux版](https://github.com/jogu6/deskflow-jis-updates/releases/latest/download/JIS-Deskflow-Linux-x86_64.run)**
+**[Windows版](https://github.com/jogu6/deskflow-jis-updates/releases/latest/download/JIS-Deskflow-Windows-x64-Setup.exe) ／ [Linux版](https://github.com/jogu6/deskflow-jis-updates/releases/download/v1.27.8/JIS-Deskflow-Linux-x86_64.run)**
 
-## 1.27.8の内容
+## 1.27.11の内容
 
-- ファイルはコピー時にパス参照だけを保持し、貼り付け時にコピー元と貼り付け先の間で直接TLS暗号化転送します。サーバーは接続先と許可だけを調整します。
-- ファイル本体の先読み・専用ディスクキャッシュを作りません。再接続時も元のパス参照を保持します。
-- ファイルからテキスト・画像へ戻す処理順と、Windowsで受信画像を扱う形式を修正しました。
-- 操作先画面の最外周1物理ピクセルを白く表示し、0.5秒でフェードイン、続けて0.5秒でフェードアウトします。非同期・最前面・入力透過とし、フォーカスを奪いません。
-- Linux受信側のJIS物理キー対応とコア終了時の修正も含みます。
+WindowsでのJIS配列のキー送信を修正し、かな・記号キーを物理位置どおりに扱うようにしました。サービス設定失敗時の診断ログを改善しました。
 
-## 導入
+これまでの未公開候補で確認した、次の修正も含みます。
 
-WindowsはSetup.exeを実行し、スタートメニューの「JIS-Deskflow → 接続設定（管理者）」から接続先を設定してください。専用サービス・保護された設定を使用します。Windows EXEは未署名です。
+- Windowsの導入・削除処理を64bit化し、端末ウィンドウの表示、初回設定、失敗時の案内を修正しました。
+- 設定画面の管理者確認、起動ボタン、接続先指紋の保存を修正しました。
 
-Linux/X11は `.run` に実行許可を付けて実行します。ユーザー用Flatpakと自動起動サービスを導入します。Flatpak本体だけを使う場合、自動起動登録は行いません。
+## 導入と更新
 
-ファイル共有は両端を1.27.8へ揃えてください。接続用TCP24800に加え、直接ファイル転送には各コピー元のLANアドレスの **TCP24801** を使います。Windowsファイアウォールでは `deskflow-jis-file-agent.exe` のTCP24801を信頼するLAN内だけに許可してください。公開インストーラーはファイアウォール全体を無効化しません。
+WindowsはSetup.exeを実行し、スタートメニューの「JIS-Deskflow → 接続設定（管理者）」から接続先を設定してください。専用サービスと保護された設定を使用します。Windows EXEは未署名です。
 
-既存設定・接続先・証明書・サービスIDは維持します。利用者の個人設定や秘密鍵は配布物へ含めません。
+既存のWindows環境は、同じSetup.exeで更新できます。実行ファイル一式のZIPも配布します。既存設定・接続先・証明書・サービスIDを維持します。利用者の個人設定や秘密鍵は配布物へ含めません。
+
+Windows同士で使用する場合は、両端を1.27.11へ揃えてください。接続用TCP24800に加え、直接ファイル転送には各コピー元のLANアドレスのTCP24801を使います。ファイアウォールの許可は信頼する相手と対象プログラムに限定してください。
+
+Linux/X11の既存配布版1.27.8は従来のリリースから取得できます。今回Linuxの新規ビルドは行っていません。
 
 ## 配布物
 
-- `JIS-Deskflow-Windows-x64-Setup.exe` / `JIS-Deskflow-1.27.8-Windows-x64-Setup.exe`
-- `JIS-Deskflow-Linux-x86_64.run` / `JIS-Deskflow-1.27.8-Linux-x86_64.run`
-- `JIS-Deskflow-1.27.8-Linux-x86_64.flatpak`
-- `JIS-Deskflow-1.27.8-Windows-x64.zip`
-- `JIS-Deskflow-1.27.8-source.zip`
-- `SHA256SUMS` / `BUILD-INFO.json` / `THIRD-PARTY-SOURCES.txt`
+- JIS-Deskflow-Windows-x64-Setup.exe / JIS-Deskflow-1.27.11-Windows-x64-Setup.exe
+- JIS-Deskflow-1.27.11-Windows-x64-Service-Setup.exe
+- JIS-Deskflow-Windows-x64.zip / JIS-Deskflow-1.27.11-Windows-x64.zip
+- JIS-Deskflow-source.zip / JIS-Deskflow-1.27.11-source.zip
+- JIS-Deskflow-1.27.11-compiled-source.zip
+- version.txt / SHA256SUMS / BUILD-INFO.json / THIRD-PARTY-SOURCES.txt
 
-[公開リリース](https://github.com/jogu6/deskflow-jis-updates/releases/latest)から取得できます。Qt・OpenSSL・libei・libportalの対応ソースも添付しています。
+[公開リリース](https://github.com/jogu6/deskflow-jis-updates/releases/latest)に、インストーラー・更新用ZIP・対応ソース・検証範囲を添付しています。
 
 ## 確認記録
 
-ネイティブ単体検査はLinux43スイート・2003件、Windows41スイート・2010件で失敗・スキップともに0です。公開する本体実行ファイルは、その検査済みバイナリと同一です。
+Windowsの今回の変更に対応したJISキー検査1,821件とWindows API検査4件が成功し、失敗・エラー・未実施はすべて0件です。送信側は全109キーについて512通りの修飾状態と押下・反復・解放の入力情報を検査しています。
 
-本人からWindowsの矩形範囲コピー・ペースト、およびLinuxクライアント→Windowsの矩形範囲コピー・ペーストの成功確認を受領しています。自動の実機経路検査には失敗・未成立の記録も残っています。内訳と、変更していないインストーラーメニュー処理の既存検証の出典は `BUILD-INFO.json` に記載しています。今回のテスト作業は本人の指定で終了しており、配布準備で追加の実機検査は行っていません。
+X260をサーバー、PC3020をクライアントとして1.27.11を導入し、両端のサービス稼働と再接続を確認しました。本人から実入力の確認済みという申告を受領しています。自動の実入力検査は成立せず、成功件数に含めていません。
+
+導入・削除の既存必須13項目は、対象実装の一致を照合して再利用しています。過去版の全検査を今回再実行したという意味ではありません。実際の検証範囲と元のビルド入力はBUILD-INFO.jsonに記録します。
 
 ## ソースとライセンス
 
-本体はGPL-2.0-only WITH LicenseRef-OpenSSL-Exceptionです。上流の著作権と各第三者ライブラリのライセンスを保持します。対応ソース・ビルド手順はReleaseのsource.zipを参照してください。
+本体はGPL-2.0-only WITH LicenseRef-OpenSSL-Exceptionです。上流の著作権と各第三者ライブラリのライセンスを保持します。対応ソース・ビルド手順はReleaseのsource.zipを参照してください。第三者ソースの版と入手先はTHIRD-PARTY-SOURCES.txtに記載しています。
